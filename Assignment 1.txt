@@ -1,0 +1,339 @@
+Assignment 1:
+Q1:
+
+declare
+a number:=&a;
+begin
+if (mod(a,2)!=0) then
+dbms_output.put_line('Number is odd');
+else
+dbms_output.put_line('Number is not odd');
+end if;
+end;
+
+
+
+
+Q2:
+
+declare
+a number:=&a;
+begin
+if (a>=0) then
+dbms_output.put_line('Number is positive');
+else
+dbms_output.put_line('Number is negative');
+end if;
+end;
+
+
+
+Q3:
+
+declare
+a number:=&a;
+begin
+if (a=1) then
+dbms_output.put_line('January');
+elsif(a=2) then
+dbms_output.put_line('Fabruary');
+elsif(a=3) then
+dbms_output.put_line('March');
+elsif(a=4) then
+dbms_output.put_line('April');
+elsif(a=5) then
+dbms_output.put_line('May');
+elsif(a=6) then
+dbms_output.put_line('June');
+elsif(a=7) then
+dbms_output.put_line('July');
+elsif(a=8) then
+dbms_output.put_line('August');
+elsif(a=9) then
+dbms_output.put_line('September');
+elsif(a=10) then
+dbms_output.put_line('Octomber');
+elsif(a=11) then
+dbms_output.put_line('November');
+elsif(a=12) then
+dbms_output.put_line('December');
+else
+dbms_output.put_line('Enter valid Month number');
+end if;
+end;
+
+
+
+Q4:
+
+declare
+sal number:=&sal;
+TA number;
+DA number;
+HRA number;
+IT number;
+PF number;
+begin
+TA:=sal/100*15;
+DA:=sal/100*2;
+HRA:=sal/100*10;
+IT:=sal/100*5;
+PF:=sal/100*10;
+sal:=sal+(TA+DA+HRA)-(IT+PF);
+dbms_output.put_line('Salary='||sal);
+end;
+
+
+
+
+
+Q5:
+
+declare
+a number:=&a;
+cnt number:=0;
+begin
+for i in 1..a
+loop
+if(mod(a,i)=0) then
+cnt:=cnt+1;
+end if;
+end loop;
+if(cnt=2) then
+dbms_output.put_line('Number is prime');
+else
+dbms_output.put_line('Number is not prime');
+end if;
+end;
+
+
+
+
+Q6:
+
+declare
+n number:=&n;
+s number:=0;
+r number;
+a number;
+begin
+a:=n;
+while(a>0)
+loop
+r:=mod(a,10);
+s:=(s*10)+r;
+a:=floor(a/10);
+end loop;
+if(n=s) then
+dbms_output.put_line('Number is palindrome');
+else
+dbms_output.put_line('Number is not palindrome');
+end if;
+end;
+
+
+
+Q7:
+
+declare
+n number:=&n;
+s number:=0;
+a number;
+begin
+a:=n;
+for i in 1..a
+loop
+if(mod(a,i)=0) then
+s:=s+i;
+end if;
+end loop;
+if(s=2*n) then
+dbms_output.put_line('Number is Perfect');
+else
+dbms_output.put_line('Number is not Perfect');
+end if;
+end;
+
+
+
+
+Q8:
+
+declare
+n number:=&n;
+s number:=0;
+r number;
+a number;
+begin
+a:=n;
+while(a>0)
+loop
+r:=mod(a,10);
+s:=s+r*r*r;
+a:=floor(a/10);
+end loop;
+if(n=s) then
+dbms_output.put_line('Number is Armstrong');
+else
+dbms_output.put_line('Number is not Armstrong');
+end if;
+end;
+
+
+
+
+Q9:
+
+declare 
+n number(4):=&n;
+f number(5):=1;
+begin
+for i in 1..n
+loop
+f:=f*i;
+end loop;
+dbms_output.put_line('factorial='||f);
+end;
+
+
+
+
+Q10:
+
+declare 
+a number:=&a;
+begin
+if((mod(a,4)=0) OR (mod(a,400)=0) AND (mod(a,100)!=0)) then
+dbms_output.put_line('Year is leaf');
+else
+dbms_output.put_line('Year is not leaf');
+end if;
+end;
+
+
+
+Q11:
+
+declare
+s number:=0;
+r number;
+a number;
+begin
+for i in 1..1000
+loop
+a:=i;
+s:=0;
+while(a>0)
+loop
+r:=mod(a,10);
+s:=s+r*r*r;
+a:=floor(a/10);
+end loop;
+if(i=s) then
+dbms_output.put_line(i);
+end if;
+end loop;
+end;
+
+
+
+
+Q12:
+
+declare
+cnt number:=0;
+begin
+for j in 1..1000
+loop
+cnt:=0;
+for i in 1..j
+loop
+if(mod(j,i)=0) then
+cnt:=cnt+1;
+end if;
+end loop;
+if(cnt=2) then
+dbms_output.put_line(j);
+end if;
+end loop;
+end;
+
+
+
+
+Q13:
+
+declare
+s number:=0;
+a number;
+begin
+for j in 1..1000
+loop
+a:=j;
+s:=0;
+for i in 1..j
+loop
+if(mod(j,i)=0) then
+s:=s+i;
+end if;
+end loop;
+if(s=2*j) then
+dbms_output.put_line(j);
+end if;
+end loop;
+end;
+
+
+
+
+Q14:
+
+declare 
+i number;
+j number;
+begin
+for i in 1..5 loop
+for j in 1..i loop
+dbms_output.put('* ');
+end loop;
+dbms_output.new_line;
+end loop;
+end;
+
+
+
+Q15:
+
+declare 
+i number;
+j number;
+begin
+for i in 1..4 loop
+for j in 1..i loop
+dbms_output.put(j||' ');
+end loop;
+dbms_output.new_line;
+end loop;
+end;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

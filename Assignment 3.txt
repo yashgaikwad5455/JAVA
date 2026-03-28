@@ -1,0 +1,262 @@
+Assignment 3
+Q1:
+
+create or replace function addition(a in number, b in number) return number is
+c number;
+begin
+c:=a+b;
+return c;
+end;
+
+
+declare 
+a number:=&a;
+b number:=&b;
+result number;
+begin 
+result:=addition(a,b);
+dbms_output.put_line('Addition='||result);
+end;
+
+
+
+Q2:
+
+create or replace function square1(a in number) return number is
+sqr number;
+begin
+sqr:=a*a;
+return sqr;
+end;
+
+declare 
+a number:=&a;
+squar number;
+begin 
+squar:=square1(a);
+dbms_output.put_line('Addition='||squar);
+end;
+
+
+
+Q3:
+
+create or replace function prime1(n in number) return number is
+cnt number:=0;
+a number;
+begin
+a:=n;
+for i in 1..a loop
+if(mod(a,i)=0) then
+cnt:=cnt+1;
+end if;
+end loop;
+if(cnt=2) then
+return 1;
+else
+return 2;
+end if;
+end;
+
+declare 
+a number:=&a;
+s number;
+begin 
+s:=prime1(a);
+if(s=1) then
+dbms_output.put_line('Number is Prime');
+else
+dbms_output.put_line('Number is not Prime');
+end if;
+end;
+
+
+
+Q4:
+
+create or replace function perfect(n in number) return number is
+s number:=0;
+a number;
+begin
+a:=n;
+for i in 1..a loop
+if(mod(a,i)=0) then
+s:=s+i;
+end if;
+end loop;
+if(s=2*n) then
+return 1;
+else
+return 2;
+end if;
+end;
+
+
+declare 
+a number:=&a;
+s number;
+begin 
+s:=perfect(a);
+if(s=1) then
+dbms_output.put_line('Number is Perfect');
+else
+dbms_output.put_line('Number is not Perfect');
+end if;
+end;
+
+
+
+
+Q5:
+
+create or replace function Armstrong1(n in number) return number is
+s number:=0;
+r number;
+a number;
+begin
+a:=n;
+while(a>0)
+loop
+r:=mod(a,10);
+s:=s+r*r*r;
+a:=floor(a/10);
+end loop;
+if(n=s) then
+return 1;
+else
+return 2;
+end if;
+end;
+
+declare 
+a number:=&a;
+s number;
+begin 
+s:=Armstrong1(a);
+if(s=1) then
+dbms_output.put_line('Number is Armstrong');
+else
+dbms_output.put_line('Number is not Armstrong');
+end if;
+end;
+
+
+
+
+Q6:
+
+create or replace function area_circle(r in number) return number is
+pi number:=3.14;
+area number;
+begin
+area:=pi*r*r;
+return area;
+end;
+
+declare 
+radius number:=&radius;
+area number;
+begin 
+area:=area_circle(radius);
+dbms_output.put_line('Area of Circle='||area);
+end;
+
+
+
+Q7:
+
+create or replace function pos_neg( n in number) return number is
+begin
+if (n>=0) then
+return 1;
+else
+return 2;
+end if;
+end;
+
+declare 
+a number:=&a;
+s number;
+begin 
+s:=pos_neg(a);
+if(s=1) then
+dbms_output.put_line('Number is Positive');
+else
+dbms_output.put_line('Number is Negative');
+end if;
+end;
+
+
+
+Q8:
+
+create or replace function even_odd1(n in number) return number is
+begin
+if (mod(n,2)=0) then
+return 1;
+else
+return 2;
+end if;
+end;
+
+declare 
+a number:=&a;
+s number;
+begin 
+s:=even_odd1(a);
+if(s=1) then
+dbms_output.put_line('Number is Even');
+else
+dbms_output.put_line('Number is Odd');
+end if;
+end;
+
+
+
+Q9:
+
+create or replace function leaf(a in number) return number is
+begin
+if((mod(a,4)=0) OR (mod(a,400)=0) AND (mod(a,100)!=0)) then
+return 1;
+else
+return 2;
+end if;
+end;
+
+declare 
+year number:=&year;
+s number;
+begin 
+s:=leaf(year);
+if(s=1) then
+dbms_output.put_line('Year is leaf');
+else
+dbms_output.put_line('Year is not leaf');
+end if;
+end;
+
+
+
+Q10:
+
+create or replace function face_value(n in number, pos in number)return number is 
+a number;
+p number;
+begin
+a:=n;
+for i in 1..pos loop
+p:=mod(a,10);
+a:=floor(a/10);
+end loop;
+return p;
+end;
+
+declare 
+no number:=&no;
+pos number:=&pos;
+fc_value number;
+begin
+fc_value:=face_value(no,pos);
+dbms_output.put_line('Face value='||fc_value);
+end;

@@ -1,0 +1,155 @@
+Assignment 4
+Q1:
+
+create table employee 
+(emp_no number (4),
+name varchar2(20),
+salary number (4));
+
+declare
+total_rows number (4);
+begin
+update employee
+set salary=salary+500;
+if(sql%notfound) then
+dbms_output.put_line ('No Employee found');
+elsif(sql%found) then
+total_rows:=sql%rowcount;
+dbms_output.put_line('Rows affected='||total_rows);
+end if;
+end;
+
+
+
+Q2:
+
+declare
+cursor c is select customer_id from customers for update;
+v_id customers.customer_id%type;
+total_rows number := 0;
+begin
+open c;
+loop
+fetch c into v_id;
+exit when c%notfound;
+update customers
+set salary = salary + 500
+where current of c;
+total_rows := total_rows + 1;
+end loop;
+close c;
+if total_rows = 0 then
+dbms_output.put_line('No customer found');
+else
+dbms_output.put_line('Rows affected=' || total_rows);
+end if;
+end;
+
+
+
+
+
+Q4:
+
+create table employee 
+(empno number(4),
+ename varchar2(20),
+sal number(5));
+
+
+declare
+vempno employee.emp_no%TYPE;
+vename employee.name%TYPE;
+vsal employee.salary%TYPE;
+cursor c1 is select emp_no, name, salary from employee;
+begin
+open c1;
+if c1%isopen then
+loop
+fetch c1 into vempno, vename, vsal;
+exit when c1%notfound;
+dbms_output.put_line(vempno || ' ' || vename || ' ' || vsal);
+end loop;
+close c1;
+else
+dbms_output.put_line('Unable to open');
+end if;
+end;
+
+
+
+
+
+Q5:
+
+create table dept 
+(dept_id number(5),
+dept_name varchar2(30));
+
+declare
+cursor a is select dept_id, dept_name from dept;
+aid dept.dept_id%type;
+aname dept.dept_name%type;
+begin
+for i in a loop
+dbms_output.put_line (i.dept_id||' '||i.dept_name);
+end loop;
+end;
+
+
+
+
+Q6:
+
+create table emp
+(id number(5),
+name varchar2(20),
+salary number(9));
+
+declare
+eid emp.id%type;
+ename emp.name%type;
+esal emp.salary%type;
+cursor c is select * from emp order by salary desc;
+begin
+open c;
+dbms_output.put_line('id  '||'name  '||'salary  ');
+loop
+fetch c into eid, ename, esal;
+exit when c%rowcount>5 or c%notfound;
+dbms_output.put_line(eid||' '||ename||' '||esal);
+end loop;
+close c;
+end;
+
+
+
+
+
+Q7:
+
+create or replace package demopackage as
+procedure display;
+function showadd (a in number, b in number) return number;
+end demopackage;
+
+create or replace package body demopackage as
+procedure display is
+begin
+dbms_output.put_line ('Hello');
+end;
+function showadd (a in number, b in number) return number is
+c number;
+begin
+c:=a+b;
+return c;
+end;
+end demopackage;
+
+declare 
+a number;
+begin 
+demopackage.display;
+a:=demopackage.showadd(100,772);
+dbms_output.put_line('Addition='||a);
+end;
